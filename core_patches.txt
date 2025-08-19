@@ -1,0 +1,38 @@
+Replace in sequencer-admin/public/assets/core.js
+
+1) Thumbnails (ensure /images/ prefix):
+   BEFORE:
+     `<img src="/p/${state.slug}/${img}" alt="thumb">`
+   AFTER:
+     `<img src="/p/${state.slug}/images/${img}" alt="thumb">`
+
+2) When auto-arranging scenes, save with images/ prefix:
+   BEFORE:
+     image: state.selectedImages[i],
+   AFTER:
+     image: `images/${state.selectedImages[i]}`,
+
+3) Stage preview tolerates old data (file name only):
+   BEFORE:
+     img.src = `/p/${state.slug}/` + sc.image;
+   AFTER:
+     img.src = `/p/${state.slug}/` + (sc.image && sc.image.includes("/") ? sc.image : `images/${sc.image}`);
+
+4) Caption vertical position (top/middle/bottom) in updateStage():
+   Find this line:
+     subtitleBox.style.fontWeight = cap.bold ? "700" : "400";
+   Append right after it:
+     // caption vertical position
+     subtitleBox.style.top = "auto";
+     subtitleBox.style.bottom = "auto";
+     subtitleBox.style.transform = "none";
+     const mv = Number(cap.marginV || 10);
+     const ppos = (cap.pos || "bottom");
+     if (ppos === "top") {
+       subtitleBox.style.top = `${mv}px`;
+     } else if (ppos === "middle") {
+       subtitleBox.style.top = "50%";
+       subtitleBox.style.transform = "translateY(-50%)";
+     } else {
+       subtitleBox.style.bottom = `${mv}px`;
+     }

@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+
+<html lang="ko">
+<head><script src="assets/fetch-multiread-safe.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Sequencer Admin</title>
+<link href="/assets/styles.css" rel="stylesheet"/>
+<script src="assets/fetch-json.js"></script></head>
+<body>
+<header class="topbar">
+<div class="brand">🎬 Sequencer Admin</div><div class="muted" id="buildVer" style="margin-left:.6rem;font-size:.9rem">Sequencer Admin v0.9.0 — 2025-08-13</div>
+<div class="spacer"></div>
+<div class="project-input">
+<input id="slugInput" placeholder="프로젝트 slug"/>
+<button id="loadBtn">불러오기</button>
+<button id="refreshBtn" title="프로젝트 목록 새로고침">↻</button>
+</div>
+</header>
+<main id="app">
+<section class="layout">
+<aside class="tray card">
+<h3>프로젝트 목록</h3>
+<ul class="plist" id="projectList"></ul>
+<h3 style="margin-top:1rem">이미지 선택</h3>
+<div class="grid" id="imageGrid"></div>
+<div class="row">
+<button id="clearSelBtn">선택 초기화</button>
+<button id="autoArrangeBtn">자동 배치</button>
+</div>
+<h3 style="margin-top:1rem">TTS 라인</h3>
+<ol class="tts" id="ttsList"></ol>
+<h3 style="margin-top:1rem">자막 설정(전체 적용)</h3>
+<div class="panel">
+<div class="row wrap">
+<label>위치
+              <select id="capAllPos">
+<option value="top">상단</option>
+<option value="middle">중앙</option>
+<option selected="" value="bottom">하단</option>
+</select>
+</label>
+<label>정렬
+              <select id="capAllAlign">
+<option value="left">왼쪽</option>
+<option selected="" value="center">가운데</option>
+<option value="right">오른쪽</option>
+</select>
+</label>
+<label>폰트(px)<input id="capAllFont" min="8" type="number" value="20"/></label>
+<label>줄간격<input id="capAllLine" min="0" type="number" value="6"/></label>
+<label>수직여백(px)<input id="capAllMargin" min="0" type="number" value="10"/></label>
+<label>색상<input id="capAllColor" type="color" value="#ffffff"/></label>
+<label>테두리 색<input id="capAllOutlineColor" type="color" value="#000000"/></label>
+<label>테두리(px)<input id="capAllOutline" min="0" type="number" value="3"/></label>
+<label><input id="capAllBold" type="checkbox"/> 볼드</label>
+<label><input checked="" id="capAllBox" type="checkbox"/> 배경박스</label>
+<button id="applyCaptionAllBtn">모든 씬에 적용</button>
+</div>
+</div>
+<h3 style="margin-top:1rem">사진 효과(전체 적용)</h3>
+<div class="panel">
+<div class="row wrap">
+<label>효과
+              <select id="effectAllSelect">
+<option value="none">없음</option>
+<option value="mono">모노</option>
+<option value="vivid">비비드</option>
+<option value="faded">페이드</option>
+<option value="warm">웜</option>
+<option value="cool">쿨</option>
+<option value="hi_contrast">하이 콘트라스트</option>
+<option value="blur">블러</option>
+</select>
+</label>
+<button id="applyEffectAllBtn">모든 씬에 적용</button>
+</div>
+</div>
+<h3 style="margin-top:1rem">모션(전체 적용)</h3>
+<div class="panel">
+<div class="row wrap">
+<label>모션
+              <select id="motionAllSelect">
+<option value="none">없음</option>
+<option selected="" value="zoom_in">줌 인</option>
+<option value="zoom_out">줌 아웃</option>
+<option value="pan_left">좌로 팬</option>
+<option value="pan_right">우로 팬</option>
+<option value="pan_up">위로 팬</option>
+<option value="pan_down">아래로 팬</option>
+<option value="zoom_in_left">줌 인(좌)</option>
+<option value="zoom_in_right">줌 인(우)</option>
+</select>
+</label>
+<button id="applyMotionAllBtn">모든 씬에 적용</button>
+</div>
+</div>
+</aside>
+<section class="timeline card">
+<div class="toolbar row wrap">
+<div class="muted" id="currentProject">프로젝트 선택 대기</div>
+<div class="spacer"></div>
+<button id="resetSeqBtn">시퀀스 초기화</button>
+<button id="regenSeqBtn">시퀀스 재생성</button>
+<button id="saveSeqBtn">시퀀스 저장</button>
+<button id="genSubsBtn">자막 생성</button>
+<button id="genMetaBtn">meta.json 생성</button>
+</div>
+<div class="player">
+<div class="stage-wrap">
+<div class="stage" id="stage">
+<img alt="stage" id="stageImg"/>
+<div class="subtitle" id="subtitleBox"></div>
+</div>
+</div>
+<div class="controls row">
+<button id="playBtn">▶</button>
+<button id="pauseBtn">⏸</button>
+<button id="stopBtn">⏹</button>
+<input id="seek" max="1000" min="0" type="range" value="0"/>
+<div class="muted" id="clock">00:00.0 / 00:00.0</div>
+</div>
+</div>
+<div class="panel">
+<div class="row wrap">
+<button id="renderBtn">🎬 영상 생성</button>
+<progress id="renderProgress" max="100" style="width:260px" value="0"></progress>
+<span class="muted" id="renderStatus">대기 중</span>
+</div>
+</div>
+<div class="timeline-view" id="timelineView"></div>
+</section>
+</section>
+</main>
+<script src="/assets/api.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/export-meta.js"></script>
+</body>
+</html>
